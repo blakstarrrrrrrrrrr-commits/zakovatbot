@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Zakovat</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700&family=Unbounded:wght@600&display=swap">
+<style>
+:root{--bg:#f4f0ff;--ink:#1c1233;--mut:#7a6f99;--card:#fff;--p:#6d3df5;--p2:#9b6bff;--pd:#3a1c8c;--sun:#ffc24d;--ok:#13a579;--bad:#e5484d;--line:#e6ddff}
+@media(prefers-color-scheme:dark){:root{--bg:#120b24;--ink:#f1ecff;--mut:#a79ccb;--card:#1e1440;--line:#33265f}}
+*{box-sizing:border-box;margin:0}
+body{font:15px/1.45 Manrope,system-ui,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:84px}
+h1,h2,.num{font-family:Unbounded,Manrope,sans-serif}
+h1{font-size:19px;margin:4px 0 12px}h2{font-size:14px;margin:20px 0 10px}
+.wrap{padding:16px}.mut{color:var(--mut)}.err{padding:20px;color:var(--bad)}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+.hero{background:linear-gradient(135deg,var(--pd),var(--p) 60%,var(--p2));color:#fff;border-radius:22px;padding:18px;margin-bottom:14px}
+.hero h1{margin:0 0 14px;font-size:20px}.hero small{opacity:.8}
+.hs,.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.hs div{background:rgba(255,255,255,.16);border-radius:14px;padding:10px;text-align:center;font-size:12px}.hs b{display:block;font-size:17px}
+.stories{display:flex;gap:12px;overflow-x:auto;padding:2px 0 8px}
+.st{flex:none;width:68px;text-align:center;font-size:11px}
+.st>span,.st img{display:flex;align-items:center;justify-content:center;width:62px;height:62px;border-radius:50%;border:3px solid var(--p2);object-fit:cover;font-size:24px;background:var(--card);margin:0 auto 4px}
+.card{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--p);border-radius:14px;padding:14px;margin-bottom:10px}
+.card span{display:block;color:var(--mut);font-size:13px}.card i{font-style:normal;color:var(--ok);font-size:13px;font-weight:700}
+.btn{display:block;width:100%;background:linear-gradient(135deg,var(--p),var(--p2));color:#fff;border-radius:12px;padding:14px;font-weight:700;margin-top:12px}
+.btn:disabled{opacity:.5}
+.ghost{display:block;width:100%;border:1.5px dashed var(--p);color:var(--p);border-radius:12px;padding:12px;font-weight:700;margin-top:10px}
+input,textarea{width:100%;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px;margin-bottom:8px}
+input:focus,textarea:focus{outline:2px solid var(--p2)}
+.row{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:8px}
+.sheet .row{background:var(--bg)}
+.row b{flex:1}.row span{color:var(--mut);font-size:13px}.row .num{color:var(--ink);font-size:13px;min-width:24px}
+.row.me{border-color:var(--p);box-shadow:0 0 0 1px var(--p)}.row.top{padding:16px 12px}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center;color:var(--mut);font-size:12px}
+.stats b{display:block;font-size:19px;color:var(--ink)}
+.seg{display:flex;background:var(--line);border-radius:12px;padding:4px;margin-bottom:14px}
+.seg button{flex:1;padding:9px;border-radius:9px;font-weight:700;color:var(--mut)}.seg .on{background:var(--p);color:#fff}
+.pf{display:flex;gap:14px;align-items:center;margin-bottom:14px}.pf h1{margin:0 0 4px}
+.av{width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,var(--p),var(--p2));color:#fff;display:grid;place-items:center;font:600 24px Unbounded}
+.pill{background:var(--sun);color:#2a1260;border-radius:20px;padding:2px 10px;font:700 12px Manrope}
+.lv{margin-top:14px;font-weight:700}.lv .track{margin:6px 0}
+.bds{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.bd{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 4px;text-align:center;font-size:11px;font-weight:700}
+.bd span{display:block;font-size:26px}.bd.off{opacity:.35;filter:grayscale(1)}
+.prem{background:linear-gradient(135deg,var(--pd),var(--p));color:#fff;border-radius:18px;padding:16px;margin-top:18px}.prem .btn{background:var(--sun);color:#2a1260}
+.del{color:var(--bad);padding:4px 8px}
+.bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.bar b{font-size:22px;color:var(--p)}
+.track{height:7px;background:var(--line);border-radius:4px;margin-bottom:18px}.track i{display:block;height:100%;background:linear-gradient(90deg,var(--p),var(--p2));border-radius:4px}
+.qi{width:100%;max-height:200px;object-fit:cover;border-radius:14px;margin-bottom:12px}
+.opt{display:block;width:100%;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:14px;margin-bottom:10px;font-weight:700}
+.opt.sel{border-color:var(--p);background:var(--p);color:#fff}
+.res{text-align:center;padding-top:30px}
+.ring{width:140px;height:140px;border-radius:50%;margin:0 auto 14px;background:conic-gradient(var(--p) calc(var(--v)*1%),var(--line) 0);display:grid;place-items:center;position:relative}
+.ring::before{content:'';position:absolute;inset:12px;border-radius:50%;background:var(--bg)}.ring b{position:relative;font-size:26px}
+.qb{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:12px}
+.op{display:flex;gap:8px;align-items:center}.op input[type=radio]{width:auto;margin:0 0 8px;accent-color:var(--p)}
+#ov{position:fixed;inset:0;background:rgba(20,8,50,.65);display:none;align-items:flex-end;z-index:9}
+.sheet{background:var(--card);width:100%;border-radius:24px 24px 0 0;padding:20px 20px calc(20px + env(safe-area-inset-bottom));max-height:85vh;overflow:auto}
+.sheet img{width:100%;max-height:50vh;object-fit:contain;border-radius:12px;margin-bottom:12px}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;padding:8px 0;color:var(--mut);font-weight:700;font-size:11px}nav i{display:block;font-style:normal;font-size:20px}nav button.on{color:var(--p)}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="ov"></div>
+<nav>
+  <button data-t="home" class="on"><i>🏠</i>Asosiy</button>
+  <button data-t="board"><i>🏆</i>Reyting</button>
+  <button data-t="create"><i>➕</i>Yaratish</button>
+  <button data-t="profile"><i>👤</i>Profil</button>
+  <button data-t="admin" id="adm" style="display:none"><i>⚙️</i>Admin</button>
+</nav>
+<script>
+const tg = Telegram.WebApp; tg.ready(); tg.expand();
+try { tg.disableVerticalSwipes(); tg.setHeaderColor('#3a1c8c'); } catch (e) {}
+const $ = s => document.querySelector(s), A = $('#app');
+const E = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const H = () => ({'x-init': tg.initData, 'Content-Type': 'application/json'});
+async function api(p, b) {
+  const r = await fetch('/api' + p, {method: b ? 'POST' : 'GET', headers: H(), body: b && JSON.stringify(b)});
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(typeof j.detail === 'string' ? j.detail : 'Maydonlarni to‘liq to‘ldiring');
+  return j;
+}
+let P = null, T, ME = {};
+const row = (n, a, b, me) => `<div class="row${me ? ' me' : ''}"><span class="num">${n}</span><b>${E(a)}</b><span class="num">${E(b)}</span></div>`;
+const ov = h => { $('#ov').innerHTML = `<div class="sheet">${h}</div>`; $('#ov').style.display = 'flex'; };
+const closeOv = () => $('#ov').style.display = 'none';
+$('#ov').onclick = e => { if (e.target.id === 'ov') closeOv(); };
+const tabs = {home, board, create, profile, admin};
+function tab(n) {
+  document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.t === n));
+  tabs[n]().catch(e => A.innerHTML = `<p class="err">${E(e.message)}</p>`);
+}
+document.querySelectorAll('nav button').forEach(b => b.onclick = () => !P && tab(b.dataset.t));
+
+function storyForm() {
+  ov(`<h2>Yangi hikoya</h2><textarea id="stx" placeholder="Matn yoki g‘oliblar e’loni"></textarea><input id="sim" placeholder="Rasm havolasi (https://...)">
+    <button class="btn" id="ssv">E’lon qilish</button>`);
+  $('#ssv').onclick = async () => {
+    try { await api('/story', {text: $('#stx').value, img: $('#sim').value}); closeOv(); tab('home'); } catch (e) { tg.showAlert(e.message); }
+  };
+}
+
+async function home() {
+  const [d, p] = await Promise.all([api('/home'), api('/profile')]);
+  ME = {id: p.id, admin: d.admin, name: p.name, premium: p.premium};
+  $('#adm').style.display = d.admin ? '' : 'none';
+  if (d.need.length) {
+    A.innerHTML = `<div class="wrap"><h1>Avval obuna bo‘ling</h1><p class="mut" style="margin-bottom:12px">Botdan foydalanish uchun quyidagi kanallarga a’zo bo‘ling.</p>
+      ${d.need.map(c => `<button class="card" data-u="${E(c.url)}"><b>${E(c.title)}</b><span>${E(c.chat)}</span></button>`).join('')}
+      <button class="btn" id="chk">Tekshirish</button></div>`;
+    A.querySelectorAll('.card').forEach(a => a.onclick = () => tg.openTelegramLink(a.dataset.u));
+    $('#chk').onclick = () => tab('home'); return;
+  }
+  const card = x => `<button class="card" data-id="${x.id}"><b>${E(x.title)}</b>
+    <span>${x.n} ta savol, ${x.players} ishtirokchi${x.official ? '' : ', muallif: ' + E(x.author)}</span>${x.done ? '<i>✓ Topshirilgan</i>' : ''}</button>`;
+  A.innerHTML = `<div class="wrap"><div class="hero"><small>Salom,</small><h1>${E(p.name)}</h1>
+    <div class="hs"><div><b class="num">${p.points}</b>ball</div><div><b class="num">#${p.rank}</b>reyting</div><div><b class="num">${p.results.length}</b>quiz</div></div></div>
+    <div class="stories">${d.admin ? '<button class="st" id="addst"><span>＋</span>Hikoya</button>' : ''}
+    ${d.stories.map((s, i) => `<button class="st" data-i="${i}">${s.img ? `<img src="${E(s.img)}">` : '<span>📣</span>'}${E(s.text.slice(0, 14))}</button>`).join('')}</div>
+    <input id="sr" placeholder="Quiz qidirish"><div id="lst"></div></div>`;
+  const draw = () => {
+    const t = $('#sr').value.toLowerCase(), f = d.quizzes.filter(x => x.title.toLowerCase().includes(t));
+    $('#lst').innerHTML = `<h2>Admin quizlari</h2>${f.filter(x => x.official).map(card).join('') || '<p class="mut">Hozircha quiz yo‘q.</p>'}
+      <h2>Foydalanuvchilar quizlari</h2>${f.filter(x => !x.official).map(card).join('') || '<p class="mut">Hali yo‘q. “Yaratish” bo‘limida birinchisini yarating.</p>'}`;
+    $('#lst').querySelectorAll('.card').forEach(b => b.onclick = () => detail(d.quizzes.find(x => x.id == b.dataset.id)));
+  };
+  $('#sr').oninput = draw; draw();
+  A.querySelectorAll('.st[data-i]').forEach(b => b.onclick = () => {
+    const s = d.stories[+b.dataset.i]; ov(`${s.img ? `<img src="${E(s.img)}">` : ''}<h2>${E(s.text)}</h2>`);
+  });
+  if (d.admin) $('#addst').onclick = storyForm;
+}
+
+async function detail(x) {
+  ov(`<h2>${E(x.title)}</h2><p class="mut">${x.n} ta savol, har biriga 30 soniya. Quizdan chiqsangiz, u darhol tugaydi.</p>
+    <div id="tp" class="mut">Yuklanmoqda...</div><button class="btn" id="go" ${x.done ? 'disabled' : ''}>${x.done ? 'Topshirilgan' : 'Boshlash'}</button>`);
+  $('#go').onclick = () => { closeOv(); play(x.id); };
+  const t = await api(`/quiz/${x.id}/top`).catch(() => []);
+  $('#tp').innerHTML = t.length ? '<h2>Eng yaxshilar</h2>' + t.slice(0, 5).map((r, i) => row(i + 1, r.name, `${r.score}/${r.total}`)).join('') : 'Hali natija yo‘q. Birinchi bo‘ling!';
+}
+
+async function play(id) {
+  let d; try { d = await api(`/quiz/${id}/start`, {}); } catch (e) { return tg.showAlert(e.message); }
+  P = {id, ans: [], i: 0, done: false, lock: 0, qs: d.questions, sec: d.sec};
+  $('nav').style.display = 'none'; step();
+}
+function step() {
+  clearInterval(T);
+  if (P.i >= P.qs.length) return end();
+  const x = P.qs[P.i]; let t = P.sec; P.lock = 0;
+  A.innerHTML = `<div class="wrap"><div class="bar"><span class="mut">${P.i + 1} / ${P.qs.length}</span><b id="t" class="num">${t}</b></div>
+    <div class="track"><i style="width:${P.i / P.qs.length * 100}%"></i></div>
+    ${x.img ? `<img class="qi" src="${E(x.img)}">` : ''}<h2>${E(x.q)}</h2>
+    ${x.o.map((o, k) => `<button class="opt" data-k="${k}">${E(o)}</button>`).join('')}</div>`;
+  const pick = k => { if (P.lock) return; P.lock = 1; clearInterval(T); P.ans.push(k); P.i++; setTimeout(step, 250); };
+  A.querySelectorAll('.opt').forEach(b => b.onclick = () => { b.classList.add('sel'); pick(+b.dataset.k); });
+  T = setInterval(() => { $('#t').textContent = --t; if (t <= 0) pick(-1); }, 1000);
+}
+async function end() {
+  if (P.done) return; P.done = true;
+  const id = P.id, r = await api(`/quiz/${id}/finish`, {answers: P.ans}).catch(e => ({err: e.message}));
+  P = null; $('nav').style.display = '';
+  if (r.err) { A.innerHTML = `<p class="err">${E(r.err)}</p><div class="wrap"><button class="btn" id="ok">Bosh sahifa</button></div>`; $('#ok').onclick = () => tab('home'); return; }
+  const t = await api(`/quiz/${id}/top`).catch(() => []), pct = Math.round(r.score / r.total * 100);
+  A.innerHTML = `<div class="wrap res"><div class="ring" style="--v:${pct}"><b class="num">${pct}%</b></div>
+    <h1>${pct >= 80 ? 'Ajoyib natija!' : pct >= 50 ? 'Yaxshi urinish!' : 'Keyingisida yaxshiroq bo‘ladi'}</h1>
+    <p class="mut">${r.score} / ${r.total} to‘g‘ri, ${r.secs} soniya</p><h2>Quiz reytingi</h2>
+    ${t.slice(0, 5).map((x, i) => row(i + 1, x.name, `${x.score}/${x.total}`)).join('')}<button class="btn" id="ok">Bosh sahifa</button></div>`;
+  $('#ok').onclick = () => tab('home');
+}
+// Ilovadan chiqib ketsa, quiz darhol tugaydi
+function bail() {
+  if (!P || P.done) return;
+  P.done = true; clearInterval(T);
+  fetch(`/api/quiz/${P.id}/finish`, {method: 'POST', keepalive: true, headers: H(), body: JSON.stringify({answers: P.ans})});
+  P = null; $('nav').style.display = '';
+  A.innerHTML = '<div class="wrap res"><h2>Quiz yakunlandi</h2><p class="mut">Ilovadan chiqqaningiz uchun quiz to‘xtatildi. Natija profilingizda.</p><button class="btn" id="ok">Bosh sahifa</button></div>';
+  $('#ok').onclick = () => tab('home');
+}
+tg.onEvent('deactivated', bail);
+tg.onEvent('viewportChanged', e => { if (e.isStateStable && !tg.isExpanded) bail(); });
+document.addEventListener('visibilitychange', () => document.hidden && bail());
+addEventListener('pagehide', bail);
+
+async function board(w = 0) {
+  const d = await api('/leaderboard?week=' + w), m = ['🥇', '🥈', '🥉'];
+  A.innerHTML = `<div class="wrap"><h1>Reyting</h1><div class="seg"><button class="${w ? '' : 'on'}" data-w="0">Umumiy</button><button class="${w ? 'on' : ''}" data-w="1">Haftalik</button></div>
+    ${d.map((u, i) => `<div class="row${u.id == ME.id ? ' me' : ''}${i < 3 ? ' top' : ''}"><span class="num">${m[i] || i + 1}</span><b>${E(u.name)}</b><span>${u.n} quiz</span><span class="num">${u.points}</span></div>`).join('')
+    || '<p class="mut">Hali natijalar yo‘q. Birinchi quizni yeching.</p>'}</div>`;
+  A.querySelectorAll('.seg button').forEach(b => b.onclick = () => board(+b.dataset.w));
+}
+
+async function profile() {
+  const [d, m] = await Promise.all([api('/profile'), api('/mine')]);
+  const lvl = Math.floor(d.points / 50) + 1, n = d.results.length;
+  const bd = [['🎯', 'Birinchi quiz', n >= 1], ['🔥', '5 ta quiz', n >= 5], ['⭐', '100 ball', d.points >= 100], ['🏆', 'Top 10', d.points > 0 && d.rank <= 10], ['✍️', 'Muallif', m.length >= 1], ['💎', 'Premium', d.premium]];
+  A.innerHTML = `<div class="wrap"><div class="pf"><div class="av">${E(d.name[0])}</div><div><h1>${E(d.name)}</h1><small class="mut">ID: ${d.id}</small> ${d.premium ? '<span class="pill">Premium</span>' : ''}</div></div>
+    <div class="stats"><div><b class="num">${n}</b>quiz</div><div><b class="num">${d.points}</b>ball</div><div><b class="num">#${d.rank}</b>reyting</div></div>
+    <div class="lv">Daraja ${lvl}<div class="track"><i style="width:${d.points % 50 * 2}%"></i></div><small class="mut">Keyingi darajagacha ${50 - d.points % 50} ball</small></div>
+    <h2>Yutuqlar</h2><div class="bds">${bd.map(b => `<div class="bd${b[2] ? '' : ' off'}"><span>${b[0]}</span>${b[1]}</div>`).join('')}</div>
+    ${d.premium ? '' : '<div class="prem"><b>Premium imkoniyatlar</b><p>100 tagacha savol va rasmli savollar.</p><button class="btn" id="pm">Premium olish</button></div>'}
+    <h2>Mening quizlarim</h2>${m.map(x => `<div class="row"><b>${E(x.title)}</b><span>${x.players} ishtirokchi</span><button class="del" data-id="${x.id}">✕</button></div>`).join('') || '<p class="mut">Hali quiz yaratmagansiz.</p>'}
+    <h2>Natijalarim</h2>${d.results.map(r => `<div class="row"><b>${E(r.title)}</b><span>${r.score}/${r.total}</span><span>${r.place}-o‘rin</span></div>`).join('') || '<p class="mut">Hali quizda qatnashmagansiz.</p>'}</div>`;
+  if ($('#pm')) $('#pm').onclick = () => tg.showAlert('Premium olish uchun admin bilan bog‘laning.');
+  A.querySelectorAll('.del').forEach(b => b.onclick = () => tg.showConfirm('Quiz o‘chirilsinmi?', ok => ok && api(`/quiz/${b.dataset.id}/delete`, {}).then(() => tab('profile')).catch(e => tg.showAlert(e.message))));
+}
+
+async function admin() {
+  const d = await api('/admin');
+  A.innerHTML = `<div class="wrap"><h1>Admin panel</h1><div class="stats" style="grid-template-columns:repeat(2,1fr)">
+    <div><b class="num">${d.users}</b>foydalanuvchi</div><div><b class="num">${d.quizzes}</b>quiz</div><div><b class="num">${d.results}</b>topshirilgan</div><div><b class="num">${d.premium}</b>premium</div></div>
+    <h2>Foydalanuvchilar</h2><input id="us" placeholder="Ism bo‘yicha qidirish"><div id="ul"></div>
+    <h2>Hikoya</h2><button class="ghost" id="nst">Yangi hikoya qo‘shish</button>
+    <h2>Majburiy kanallar</h2>${d.channels.map(c => `<div class="row"><b>${E(c)}</b></div>`).join('') || '<p class="mut">Yo‘q.</p>'}
+    <p class="mut">Qo‘shish: botga /addchannel @kanal yozing. O‘chirish: /delchannel @kanal</p></div>`;
+  const load = async () => {
+    const u = await api('/admin/users?s=' + encodeURIComponent($('#us').value));
+    $('#ul').innerHTML = u.map(x => `<div class="row"><b>${E(x.name)}<br><small class="mut">ID: ${x.id}, ${x.points} ball</small></b>
+      <button class="pill" data-id="${x.id}" data-on="${x.premium ? 0 : 1}">${x.premium ? 'Premium ✓ (olish)' : 'Premium berish'}</button></div>`).join('') || '<p class="mut">Topilmadi.</p>';
+    $('#ul').querySelectorAll('button').forEach(b => b.onclick = async () => {
+      try { await api('/admin/premium', {id: +b.dataset.id, on: +b.dataset.on}); load(); } catch (e) { tg.showAlert(e.message); }
+    });
+  };
+  $('#us').oninput = load; load(); $('#nst').onclick = storyForm;
+}
+
+async function create() {
+  const prem = (await api('/profile')).premium || ME.admin, max = prem ? 100 : 20; let n = 0, k = 0;
+  A.innerHTML = `<div class="wrap"><h1>Yangi quiz</h1><input id="ti" placeholder="Quiz nomi"><div id="qs"></div>
+    <button class="ghost" id="add"></button><button class="btn" id="go">E’lon qilish</button>
+    <p class="mut" style="margin-top:12px">${prem ? 'Premium: 100 tagacha savol va rasm.' : 'Bepul: 20 tagacha savol. Ko‘proq savol va rasm uchun premium kerak.'}</p></div>`;
+  const label = () => $('#add').textContent = `Savol qo‘shish (${n}/${max})`;
+  const add = () => {
+    if (n >= max) return tg.showAlert(`Eng ko‘pi bilan ${max} ta savol.`);
+    n++; k++; label();
+    const d = document.createElement('div'); d.className = 'qb';
+    d.innerHTML = `<textarea placeholder="Savol matni"></textarea>${prem ? '<input class="im" placeholder="Rasm havolasi (ixtiyoriy, https://...)">' : ''}
+      ${[0, 1, 2, 3].map(i => `<label class="op"><input type="radio" name="r${k}" value="${i}" ${i ? '' : 'checked'}><input class="o" placeholder="${i + 1}-variant${i ? '' : ' (to‘g‘ri javob)'}"></label>`).join('')}
+      <p class="mut" style="font-size:12px">To‘g‘ri javobni doirachadan belgilang.</p>`;
+    $('#qs').appendChild(d);
+  };
+  $('#add').onclick = add; add();
+  $('#go').onclick = async () => {
+    const qs = [...document.querySelectorAll('.qb')].map(b => ({
+      q: b.querySelector('textarea').value, o: [...b.querySelectorAll('.o')].map(i => i.value),
+      a: +b.querySelector('input[type=radio]:checked').value, img: b.querySelector('.im')?.value || ''}));
+    try { await api('/quiz', {title: $('#ti').value, qs}); tg.showAlert('Quiz e’lon qilindi'); tab('home'); }
+    catch (e) { tg.showAlert(e.message); }
+  };
+}
+home().catch(e => A.innerHTML = `<p class="err">${E(e.message)}</p>`);
+</script>
+</body>
+</html>
